@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+APP="$ROOT/dist/Ducky Reader.app"
+if [[ ! -x "$APP/Contents/MacOS/DuckyReader" ]]; then
+  echo "Ducky Reader hasn't been built. Run: bash scripts/build.sh" >&2
+  exit 1
+fi
+if [[ $# -gt 0 ]]; then
+  exec "$APP/Contents/MacOS/DuckyReader" "$@"
+else
+  exec /usr/bin/open "$APP"
+fi
