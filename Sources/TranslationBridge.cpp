@@ -32,10 +32,10 @@ struct Engine {
     // Bound memory and latency for an accidentally selected page of text.
     if (tokens.size() > 512) tokens.resize(512);
     ctranslate2::TranslationOptions options;
-    options.beam_size = 2;
+    options.beam_size = 6;
     options.max_input_length = 513;
     options.max_decoding_length = 512;
-    options.repetition_penalty = 1.05;
+    options.repetition_penalty = 1.0;
     auto results = translator->translate_batch({tokens}, options);
     std::string output;
     status = target.Decode(results.at(0).hypotheses.at(0), &output);

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DEST="dist/Ducky Reader.app/Contents/Resources/Licenses"
+DEST="${DUCKY_APP_PATH:-dist/Ducky Reader.app}/Contents/Resources/Licenses"
 mkdir -p "$DEST"
 cp build/sources/ctranslate2/LICENSE "$DEST/CTranslate2.txt"
 cp build/sources/sentencepiece/LICENSE "$DEST/SentencePiece.txt"
@@ -22,3 +22,5 @@ for component in absl protobuf-lite darts_clone; do
 done
 cp Resources/MIT-notices.txt "$DEST/MIT-notices.txt"
 cp THIRD_PARTY.md "$DEST/THIRD_PARTY.md"
+cp Resources/Word-matches-NOTICE.txt "$DEST/Word-matches-NOTICE.txt"
+cp Resources/CC-BY-SA-4.0.txt "$DEST/Word-matches-CC-BY-SA-4.0.txt"

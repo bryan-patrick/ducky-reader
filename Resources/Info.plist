@@ -6,11 +6,11 @@
     <key>CFBundleName</key><string>Ducky Reader</string>
     <key>CFBundleDisplayName</key><string>Ducky Reader</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.0.0</string>
-    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>1.1.0</string>
+    <key>CFBundleVersion</key><string>2</string>
     <key>LSMinimumSystemVersion</key><string>15.0</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
-    <key>NSScreenCaptureUsageDescription</key><string>Read French text in the screen area you select and translate it entirely on this Mac.</string>
+    <key>NSScreenCaptureUsageDescription</key><string>Translate French text from a selected screen area or French audio playing on your Mac, entirely on this Mac.</string>
 </dict></plist>

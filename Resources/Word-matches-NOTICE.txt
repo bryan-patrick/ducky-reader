@@ -1,0 +1,16 @@
+French → English word matches © English Wiktionary contributors.
+Extracted by Kaikki.org / Wiktextract (Tatu Ylonen).
+
+Source: https://kaikki.org/dictionary/French/index.html
+Snapshot: 2026-10-30 extraction of the 2026-10-01 English Wiktionary dump.
+Source entries and attribution histories: https://en.wiktionary.org/wiki/<WORD>#French
+License: Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Ducky Reader selects French lexical entries, shortens English meanings, and
+resolves recorded inflections into a compact JSON word-match table. The
+adapted word data is distributed under the same CC BY-SA 4.0 license.
+The conversion source is scripts/prepare-word-matches.py.
+
+Source archive SHA-256:
+224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7

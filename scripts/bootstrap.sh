@@ -34,3 +34,7 @@ if [[ ! -d build/sources/opus-fr-en ]]; then
   unzip -q build/downloads/opus-2020-02-26.zip -d build/sources/opus-fr-en
 fi
 echo "Build prerequisites ready."
+if [[ ! -f build/downloads/french-word-matches.jsonl.gz ]]; then
+  curl -fL --retry 3 https://kaikki.org/dictionary/French/kaikki.org-dictionary-French.jsonl.gz -o build/downloads/french-word-matches.jsonl.gz.partial
+  mv build/downloads/french-word-matches.jsonl.gz.partial build/downloads/french-word-matches.jsonl.gz
+fi

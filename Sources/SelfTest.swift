@@ -29,8 +29,45 @@ func runSelfTests() throws {
               "skip confidently English passages")
     print("PASS caption stability, duplicate suppression, stale-result revision, clearing, and reading order")
 
+    try check(FrenchWords.extract("Bonjour, bonjour ! L’ami est là aujourd’hui.") == ["Bonjour", "L’ami", "est", "là", "aujourd’hui"],
+              "word tokenization preserves accents and apostrophes while suppressing repeats")
+    let entries = [WordDefinition(word: "chat", definition: "cat"),
+                   WordDefinition(word: "jardin", definition: "garden"),
+                   WordDefinition(word: "pomme", definition: "apple")]
+    var feed = DefinitionFeed()
+    feed.append(entries, now: 0)
+    feed.append(entries, now: 0)
+    try check(feed.pendingCount == 3, "do not queue the same words on every OCR frame")
+    try check(feed.advance(now: 1, speed: .medium), "first word can appear immediately")
+    try check(!feed.advance(now: 2, speed: .medium), "normal definition reading interval")
+    try check(feed.advance(now: 3, speed: .medium), "next word enters")
+    try check(feed.lines(limit: 2).map(\.word) == ["chat", "jardin"], "new words enter at the bottom")
+    try check(feed.lines(limit: 1).map(\.word) == ["jardin"], "honor the selected line limit")
+    try check(!feed.advance(now: 6, speed: .slow), "slow definitions hold for four seconds")
+    try check(feed.advance(now: 7.1, speed: .slow), "slow queue eventually advances")
+    try check(feed.lines(limit: 20).map(\.word) == ["chat", "jardin", "pomme"], "older rows move upward")
+    try check(feed.lines(limit: 2).map(\.word) == ["jardin", "pomme"], "keep the newest rows when older rows leave the top")
+    feed.reset()
+    try check(feed.pendingCount == 0 && feed.visible.isEmpty, "clear the queue when switching modes or areas")
+    var slowCaptions = ReadingQueue<String>(maximumCount: 2)
+    slowCaptions.append("First caption")
+    slowCaptions.append("Second caption")
+    try check(slowCaptions.next(now: 1, interval: 4) == "First caption", "slow captions retain FIFO order")
+    try check(slowCaptions.next(now: 3, interval: 4) == nil, "slow captions preserve reading time")
+    try check(slowCaptions.next(now: 5, interval: 4) == "Second caption", "slow captions advance after the hold")
+    slowCaptions.append("old")
+    slowCaptions.append("new")
+    slowCaptions.append("newest")
+    try check(slowCaptions.pending == ["new", "newest"], "bound a slow queue when incoming text outpaces reading")
+    print("PASS word extraction, line limits, bottom entry ordering, and both reading speeds")
+
     let start = ProcessInfo.processInfo.systemUptime
     let translator = try LocalTranslator(directory: modelDirectory())
+    for (word, expected) in [("chat", "cat"), ("jardin", "garden"), ("pomme", "apple")] {
+        guard let pair = try translator.translateWord(word) else { throw DuckyError("Missing word match: \(word)") }
+        try check(pair.word == word && pair.definition.lowercased().contains(expected), "simple word pair: \(pair.line)")
+    }
+    print("PASS simple French word → English pairs")
     let samples: [(String, [String])] = [
         ("Bonjour le monde !", ["hello", "world"]),
         ("Je voudrais acheter un billet de train pour demain.", ["ticket", "tomorrow"]),
