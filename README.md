@@ -1,1 +1,11 @@
-I use this to select a part of the screen to translate or directly from audio. It's pretty handy since you can set the relay times unlike the built in macos live translate, which is...umm...dissapointing.
+# Ducky Reader
+
+Translates French text on your Mac screen into floating English captions. Everything runs offline.
+
+Run `./ducky-reader`, allow screen recording, and select an area. Resize the caption window or change the font size as needed.
+
+Build with `bash scripts/build.sh`.
+
+Requires an Apple Silicon Mac running macOS 15 or later...um...I think. I'm not actually sure.
+
+This is more of a tool of utility and it's mostly vibe coded.
